@@ -1,0 +1,53 @@
+button
+{
+    background-color: #E50914;
+    color: #ffffff;
+}
+
+button:hover
+{
+    background-color: #E50914;
+    color: #ffffff;
+}
+
+img{
+    width: 100%;
+    cursor: pointer;
+}
+
+h5
+{
+    color: #ffffff;
+}
+
+.card {
+    transition: transform 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: scale(1.03);
+  }
+  
+  img {
+    object-fit: cover;
+    height: 100%;
+  }
+
+  .search-container {
+    position: relative;
+  }
+  
+  .search-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  
+  /* Ensure modal appears on top of other content */
+  .modal {
+    z-index: 1050;
+  }
+  
+  .modal-backdrop {
+    z-index: 1040;
+  }

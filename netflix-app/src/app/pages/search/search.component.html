@@ -1,0 +1,73 @@
+<div class="contain mt-5 p-5">
+    <form [formGroup]="searchForm" (ngSubmit)="submitForm()" class="mb-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-lg-10">
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    formControlName="movieName" 
+                    placeholder="Search Movie ..."
+                    [class.is-invalid]="movieName?.invalid && (movieName?.dirty || movieName?.touched)"
+                >
+                <!-- Validation Error Message -->
+                <div *ngIf="movieName?.invalid && (movieName?.dirty || movieName?.touched)" class="invalid-feedback">
+                    <small *ngIf="movieName?.errors?.['required']">Movie name is required</small>
+                    <small *ngIf="movieName?.errors?.['minLength']">Movie name must be at least 2 characters</small>
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <button 
+                    type="submit" 
+                    class="btn btn-primary w-100" 
+                    [disabled]="searchForm.invalid"
+                >
+                    Search
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="text-center my-4">
+        <div class="spinner-border text-light" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- No Results State -->
+    <div *ngIf="noResults" class="alert alert-info text-center" role="alert">
+        No movies found. Try another search term.
+    </div>
+
+    <!-- Search Results -->
+    <div class="row g-4" *ngIf="searchResult && searchResult.length > 0">
+        <div class="col-lg-4 col-md-6 col-sm-12" *ngFor="let s of searchResult">
+            <div class="card h-100 bg-dark text-white" *ngIf="s.poster_path">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img
+                            [src]="'https://image.tmdb.org/t/p/original/' + s.poster_path" 
+                            class="img-fluid rounded-start"
+                            [routerLink]="['/movie', s.id]"
+                            style="cursor: pointer;"
+                            alt="{{ s.original_title }} poster"
+                        >
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ s.original_title }}</h5>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    Release Date: {{ s.release_date | date:'mediumDate' }}
+                                </small>
+                            </p>
+                            <p class="card-text">
+                                {{ s.overview | slice:0:100 }}{{ s.overview.length > 100 ? '...' : '' }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

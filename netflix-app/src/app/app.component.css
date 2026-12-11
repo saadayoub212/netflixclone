@@ -1,0 +1,46 @@
+/* Global styles for Netflix theme */
+.navbar {
+    background-color: #0f0f0f;
+}
+
+.navbar-brand {
+    color: #e50914;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: #ffffff !important;
+    transition: color 0.3s ease;
+    margin-right: 15px;
+}
+
+.nav-link:hover {
+    color: #e50914 !important;
+}
+
+.nav-link.active {
+    color: #e50914 !important;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+}
+
+.logout-btn {
+    color: #ffffff !important;
+    cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.5rem 1rem;
+    }
+}

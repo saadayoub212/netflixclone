@@ -1,0 +1,129 @@
+/* Global styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #000;
+}
+
+/* Background image styling */
+.absolute img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    position: fixed;
+    opacity: 0.5;
+}
+
+/* Form container styling */
+.auth-container {
+    padding: 20px;
+}
+
+/* Form group styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Label styling */
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+/* Input field styling */
+.form-control {
+    width: 100%;
+    padding: 16px;
+    border-radius: 4px;
+    background: #333;
+    border: none;
+    color: white;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.form-control:focus {
+    outline: none;
+    background: #454545;
+}
+
+/* Error message styling */
+.text-danger {
+    color: #e87c03;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Button styling */
+.btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 4px;
+    background: #e50914;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: background 0.2s ease;
+}
+
+.btn:hover {
+    background: #f40612;
+}
+
+.btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+}
+
+/* Google button styling */
+#google-btn {
+    margin: 20px 0;
+}
+
+/* Alert styling */
+.alert-danger {
+    background: rgba(235, 64, 52, 0.2);
+    color: #eb4034;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .w-full {
+        padding: 20px;
+    }
+}
+
+/* Additional Netflix-specific styles */
+::-webkit-input-placeholder {
+    color: #8c8c8c;
+}
+
+:-ms-input-placeholder {
+    color: #8c8c8c;
+}
+
+::placeholder {
+    color: #8c8c8c;
+}
+
+/* Smooth transitions */
+.form-control, .btn {
+    transition: all 0.2s ease;
+}
+
+/* Netflix text gradient effect */
+h1 {
+    background: linear-gradient(to right, #e50914, #fb2b2b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 30px;
+}

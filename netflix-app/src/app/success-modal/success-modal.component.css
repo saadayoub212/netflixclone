@@ -1,0 +1,194 @@
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  /* Modal Content */
+  .modal-content {
+    background: linear-gradient(145deg, #141414, #1a1a1a);
+    padding: 2.5rem;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 320px;
+    max-width: 400px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    animation: slideUp 0.4s ease-out;
+    color: white;
+  }
+  
+  /* Success Icon */
+  .modal-content::before {
+    content: '✓';
+    display: block;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    font-size: 32px;
+    background: #e50914;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    color: white;
+    animation: scaleIn 0.5s ease-out;
+  }
+  
+  /* Modal Title */
+  .modal-content h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #ffffff;
+  }
+  
+  /* Modal Text */
+  .modal-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #b3b3b3;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Close Button */
+  .modal-content button {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .modal-content button:hover {
+    background: #f40612;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4);
+  }
+  
+  .modal-content button:active {
+    transform: translateY(0);
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  
+  /* Hover Effects */
+  .modal-content:hover {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+  }
+  
+  /* Media Queries for Responsiveness */
+  @media (max-width: 480px) {
+    .modal-content {
+      width: 90%;
+      margin: 0 20px;
+      padding: 2rem;
+    }
+    
+    .modal-content h2 {
+      font-size: 20px;
+    }
+    
+    .modal-content p {
+      font-size: 14px;
+    }
+    
+    .modal-content button {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+  }
+  
+  /* Optional: Add a pulse animation to the success icon */
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 20px rgba(229, 9, 20, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(229, 9, 20, 0);
+    }
+  }
+  
+  .modal-content::before {
+    animation: scaleIn 0.5s ease-out, pulse 2s infinite;
+  }
+  
+  /* Optional: Add a subtle glow effect to the modal */
+  .modal-content {
+    position: relative;
+  }
+  
+  .modal-content::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #e50914, transparent, #e50914);
+    opacity: 0.1;
+    z-index: -1;
+    animation: borderGlow 3s linear infinite;
+  }
+  
+  @keyframes borderGlow {
+    0% {
+      opacity: 0.1;
+    }
+    50% {
+      opacity: 0.2;
+    }
+    100% {
+      opacity: 0.1;
+    }
+  }
+  
